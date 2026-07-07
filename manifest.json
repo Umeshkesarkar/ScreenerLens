@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenerLens",
+  "version": "2.1",
+  "description": "Find stocks common across multiple Screener screens instantly. Auto-syncs your screens.",
+
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://www.screener.in/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.screener.in/company/*"],
+      "js": ["sidebar.js"],
+      "css": ["sidebar.css"]
+    },
+    {
+      "matches": ["https://www.screener.in/explore/"],
+      "js": ["screen-scraper.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
